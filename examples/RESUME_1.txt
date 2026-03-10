@@ -1,0 +1,17 @@
+Pratham Candidate
+Senior Python Engineer
+
+Summary:
+- 6 years building Python services and web apps
+- Flask and FastAPI, REST APIs, authentication
+- NLP: Sentence Transformers, embeddings, cosine similarity, text preprocessing
+
+Experience:
+Acme Corp — Senior Backend Engineer
+- Built Flask APIs for resume parsing and semantic matching
+- Implemented embedding-based retrieval and ranking for candidates
+- Optimized inference pipelines; batching embeddings to reduce latency
+
+Skills:
+Python, Flask, scikit-learn, NLP, Sentence Transformers, PostgreSQL, Git
+

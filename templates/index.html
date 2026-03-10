@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Resume Screening</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div>
+          <h1>AI Resume Screening System</h1>
+          <p class="subtitle">
+            Upload multiple resumes and paste a job description to rank candidates by semantic similarity.
+          </p>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>Screen candidates</h2>
+
+          {% if error %}
+            <div class="alert">{{ error }}</div>
+          {% endif %}
+
+          <form class="form" action="{{ url_for('screen') }}" method="post" enctype="multipart/form-data">
+            <label class="label">
+              <span>Job description</span>
+              <textarea
+                class="textarea"
+                name="job_description"
+                placeholder="Paste the job description here..."
+                required
+              ></textarea>
+            </label>
+
+            <label class="label">
+              <span>Resumes (PDF)</span>
+              <input class="file" type="file" name="resumes" multiple accept=".pdf" required />
+              <small class="hint">Tip: Upload multiple PDFs at once. Scanned/image-only PDFs won’t extract without OCR.</small>
+            </label>
+
+            <button class="btn" type="submit">Rank candidates</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Ranked results</h2>
+
+          {% if results %}
+            <div class="results">
+              {% for r in results %}
+                <div class="result">
+                  <div class="result-top">
+                    <div class="name">{{ loop.index }}. {{ r.filename }}</div>
+                    <div class="score">{{ "%.3f"|format(r.score) }}</div>
+                  </div>
+                  <div class="preview">{{ r.resume_text_preview }}</div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="empty">
+              Results will appear here after you submit a job description and one or more resumes.
+            </p>
+          {% endif %}
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          <strong>How the AI works:</strong> we embed the job description and each resume using
+          <code>all-MiniLM-L6-v2</code>, then compute cosine similarity; higher scores mean stronger semantic match.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
+

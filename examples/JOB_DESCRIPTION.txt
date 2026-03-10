@@ -1,0 +1,17 @@
+Senior Python Engineer (Flask + NLP)
+
+We are looking for a Senior Python Engineer with experience building web applications using Flask.
+You will work on NLP/ML features including semantic similarity, text embeddings, and model integration.
+
+Requirements:
+- 3+ years Python
+- Flask / REST APIs
+- NLP experience (Sentence Transformers, embeddings)
+- Familiar with cosine similarity and vector search basics
+- Good understanding of data preprocessing and evaluation
+
+Nice to have:
+- Docker
+- CI/CD
+- AWS/GCP
+

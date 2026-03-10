@@ -1,0 +1,7 @@
+Flask==3.0.3
+Werkzeug==3.0.3
+sentence-transformers==3.0.1
+torch
+numpy
+scikit-learn
+PyPDF2==3.0.1

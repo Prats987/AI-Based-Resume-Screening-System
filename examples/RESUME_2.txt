@@ -1,0 +1,15 @@
+Alex Candidate
+Software Developer
+
+Summary:
+- 2 years experience in JavaScript and React
+- Built UI dashboards and static sites
+
+Experience:
+WebWorks — Frontend Developer
+- Created responsive pages in HTML/CSS/JS
+- Integrated REST APIs from backend teams
+
+Skills:
+JavaScript, React, HTML, CSS, Node.js
+
